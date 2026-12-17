@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рефлексия | Қазақстандағы 1986 жылғы Желтоқсан оқиғалары</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js дыбыстық эффектілер үшін -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti мерекелік анимация үшін -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts: Inter және Playfair Display (ұлттық салтанатты тақырыптар үшін) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kazakhBlue: {
+                            50: '#eef8fc',
+                            100: '#d5eef9',
+                            500: '#00AFCA',
+                            600: '#008fa6',
+                            700: '#006f82',
+                            800: '#004f5e',
+                            900: '#00323d',
+                        },
+                        kazakhGold: {
+                            100: '#fef7db',
+                            300: '#fae078',
+                            400: '#F4C430',
+                            500: '#e5b019',
+                            600: '#c7910e',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Қазақы «Қошқар мүйіз» өрнектерімен фондық текстура */
+        .kazakh-bg {
+            background-color: #003a47;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(0, 175, 202, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(244, 196, 48, 0.18) 0%, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23F4C430' stroke-width='1.5' stroke-opacity='0.09'%3E%3Cpath d='M60 15 C45 15, 35 28, 45 40 C52 48, 60 40, 60 30 C60 40, 68 48, 75 40 C85 28, 75 15, 60 15 Z'/%3E%3Cpath d='M60 105 C45 105, 35 92, 45 80 C52 72, 60 80, 60 90 C60 80, 68 72, 75 80 C85 92, 75 105, 60 105 Z'/%3E%3Cpath d='M15 60 C15 45, 28 35, 40 45 C48 52, 40 60, 30 60 C40 60, 48 68, 40 75 C28 85, 15 75, 15 60 Z'/%3E%3Cpath d='M105 60 C105 45, 92 35, 80 45 C72 52, 80 60, 90 60 C80 60, 72 68, 80 75 C92 85, 105 75, 105 60 Z'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Алтын жиек пен жұмсақ жарқырау */
+        .gold-border {
+            border: 2px solid rgba(244, 196, 48, 0.55);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35), inset 0 0 15px rgba(244, 196, 48, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px) scale(1.015);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.45);
+        }
+        .card-hover:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.75; }
+            50% { opacity: 1; }
+        }
+        .ornament-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="kazakh-bg min-h-screen text-white font-sans antialiased selection:bg-kazakhGold-400 selection:text-kazakhBlue-900 flex flex-col">
+
+    <!-- Жоғарғы ою-өрнекті жолақ (SVG Қошқар мүйіз бордюрі) -->
+    <div class="w-full h-7 bg-kazakhBlue-900/90 border-b border-kazakhGold-400/50 overflow-hidden flex items-center justify-center">
+        <svg class="w-full h-6 ornament-glow" viewBox="0 0 1200 30" preserveAspectRatio="none">
+            <defs>
+                <pattern id="koshkarBorder" x="0" y="0" width="80" height="30" patternUnits="userSpaceOnUse">
+                    <path d="M40 5 C28 5, 22 14, 30 21 C35 25, 40 20, 40 15 C40 20, 45 25, 50 21 C58 14, 52 5, 40 5 Z" fill="none" stroke="#F4C430" stroke-width="1.8"/>
+                    <path d="M0 15 L22 15 M58 15 L80 15" stroke="#00AFCA" stroke-width="1.5"/>
+                    <circle cx="11" cy="15" r="2.2" fill="#F4C430"/>
+                    <circle cx="69" cy="15" r="2.2" fill="#F4C430"/>
+                </pattern>
+            </defs>
+            <rect width="1200" height="30" fill="url(#koshkarBorder)"/>
+        </svg>
+    </div>
+
+    <!-- Навигация / Режим ауыстырғыш -->
+    <header class="max-w-6xl w-full mx-auto px-4 pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <!-- Қазақы күн мен қыран стиліндегі лого белгі -->
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-kazakhBlue-500 to-kazakhBlue-800 border-2 border-kazakhGold-400 flex items-center justify-center shadow-lg shrink-0">
+                <svg class="w-7 h-7 text-kazakhGold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+            </div>
+            <div>
+                <span class="text-xs uppercase tracking-widest text-kazakhGold-400 font-bold">Қазақстан тарихы • 9-сынып</span>
+                <h1 class="text-lg sm:text-xl font-bold text-white leading-tight">«Қазақстандағы 1986 жылғы Желтоқсан оқиғалары»</h1>
+            </div>
+        </div>
+
+        <!-- Екі режимді ауыстыру батырмалары -->
+        <div class="bg-kazakhBlue-900/90 p-1.5 rounded-2xl border border-kazakhGold-400/40 flex items-center gap-1 shadow-xl">
+            <button id="btnStudentMode" onclick="switchMode('student')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-kazakhGold-400 text-kazakhBlue-900 shadow-md">
+                <span>🎓</span> Оқушы режимі
+            </button>
+            <button id="btnTeacherMode" onclick="switchMode('teacher')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-kazakhBlue-100 hover:text-white hover:bg-kazakhBlue-800">
+                <span>📊</span> Мұғалім бұрышы
+                <span id="totalBadge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-kazakhBlue-500 text-white font-bold">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Негізгі контент аймағы -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 flex flex-col justify-center">
+
+        <!-- ==================== 1. ОҚУШЫ РЕЖИМІ ==================== -->
+        <section id="studentSection" class="space-y-8 transition-all duration-300">
+            <!-- Тақырыптық таныстырылым карточкасы -->
+            <div class="bg-kazakhBlue-900/75 backdrop-blur-md rounded-3xl p-6 sm:p-8 gold-border text-center relative overflow-hidden">
+                <!-- Бұрыштық ұлттық өрнектер -->
+                <svg class="w-16 h-16 text-kazakhGold-400/25 absolute top-3 left-3 pointer-events-none" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 55 C5 25, 25 5, 55 5 M15 55 C15 35, 35 15, 55 15 M12 28 C20 20, 28 20, 25 32"/>
+                </svg>
+                <svg class="w-16 h-16 text-kazakhGold-400/25 absolute top-3 right-3 rotate-90 pointer-events-none" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 55 C5 25, 25 5, 55 5 M15 55 C15 35, 35 15, 55 15 M12 28 C20 20, 28 20, 25 32"/>
+                </svg>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-kazakhBlue-800/90 border border-kazakhGold-400/40 text-kazakhGold-300 text-xs sm:text-sm font-medium mb-3">
+                    <span>✨</span> Сабақ соңындағы рефлексия • Өз әсеріңмен бөліс
+                </div>
+                <h2 class="font-serif text-2xl sm:text-4xl font-extrabold text-white mb-3 tracking-wide">
+                    Бүгінгі сабақты қалай меңгердің?
+                </h2>
+                <p class="text-kazakhBlue-100 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+                    1986 жылғы Желтоқсан оқиғасының себептері, барысы және тарихи маңызы бойынша өз деңгейіңді төмендегі үш бағыттың бірін таңдау арқылы белгіле.
+                </p>
+            </div>
+
+            <!-- 3 Негізгі категория карточкалары -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 1. ЖАСЫЛ - Түсіндім -->
+                <button onclick="handleVote('understood')" class="card-hover text-left bg-gradient-to-b from-emerald-800/90 to-emerald-950/95 border-2 border-emerald-400/60 hover:border-kazakhGold-400 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl group relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-emerald-400/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-16 h-16 rounded-2xl bg-emerald-500/25 border border-emerald-300/40 flex items-center justify-center text-4xl shadow-inner">
+                                🟢
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-bold border border-emerald-400/30">
+                                Жоғары деңгей
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-2 group-hover:text-kazakhGold-300 transition-colors">
+                            «Түсіндім»
+                        </h3>
+                        <p class="text-emerald-100/90 text-sm leading-relaxed mb-6">
+                            Тақырыпты толық меңгердім! Желтоқсан оқиғасының хронологиясын, себептері мен тарихи маңызын дәлелдей аламын.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-emerald-400/25 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Дауыс беру</span>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold group-hover:bg-kazakhGold-400 group-hover:text-kazakhBlue-900 transition-colors">
+                            →
+                        </span>
+                    </div>
+                </button>
+
+                <!-- 2. САРЫ - Сұрағым бар -->
+                <button onclick="openFeedbackModal('question')" class="card-hover text-left bg-gradient-to-b from-amber-700/90 to-amber-950/95 border-2 border-amber-400/60 hover:border-kazakhGold-400 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl group relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-400/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-16 h-16 rounded-2xl bg-amber-500/25 border border-amber-300/40 flex items-center justify-center text-4xl shadow-inner">
+                                🟡
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold border border-amber-400/30">
+                                Орта деңгей
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-2 group-hover:text-kazakhGold-300 transition-colors">
+                            «Сұрағым бар»
+                        </h3>
+                        <p class="text-amber-100/90 text-sm leading-relaxed mb-6">
+                            Қосымша сұрақтарым бар. Кейбір тарихи деректерді немесе 1979 ж. Целиноград оқиғасымен салыстыруды нақтылағым келеді.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-amber-400/25 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-amber-200 uppercase tracking-wider">Сұрақ қалдыру</span>
+                        <span class="w-9 h-9 rounded-xl bg-amber-500 text-kazakhBlue-900 flex items-center justify-center font-bold group-hover:bg-kazakhGold-400 transition-colors">
+                            ✎
+                        </span>
+                    </div>
+                </button>
+
+                <!-- 3. ҚЫЗЫЛ - Түсінбедім -->
+                <button onclick="openFeedbackModal('not_understood')" class="card-hover text-left bg-gradient-to-b from-rose-800/90 to-rose-950/95 border-2 border-rose-400/60 hover:border-kazakhGold-400 rounded-3xl p-6 sm:p-7 flex flex-col justify-between shadow-2xl group relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-rose-400/15 group-hover:scale-125 transition-transform"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="w-16 h-16 rounded-2xl bg-rose-500/25 border border-rose-300/40 flex items-center justify-center text-4xl shadow-inner">
+                                🔴
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-200 text-xs font-bold border border-rose-400/30">
+                                Қолдау қажет
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mb-2 group-hover:text-kazakhGold-300 transition-colors">
+                            «Түсінбедім»
+                        </h3>
+                        <p class="text-rose-100/90 text-sm leading-relaxed mb-6">
+                            Қайта түсіндіруді қалаймын. Оқиғаның себеп-салдарын және тарихи бағалау кезеңдерін қайта қарастыру қажет.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-rose-400/25 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-rose-200 uppercase tracking-wider">Тақырыпшаны жазу</span>
+                        <span class="w-9 h-9 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold group-hover:bg-kazakhGold-400 group-hover:text-kazakhBlue-900 transition-colors">
+                            ✎
+                        </span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Төменгі жылдам статистика жолағы -->
+            <div class="bg-kazakhBlue-900/70 backdrop-blur-md rounded-2xl px-6 py-4 border border-kazakhGold-400/30 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-sm text-kazakhBlue-100">
+                    <span class="text-kazakhGold-400 text-lg">📈</span>
+                    <span>Сынып белсенділігі (Нақты уақыт): <strong id="quickTotalText" class="text-white text-base">0</strong> оқушы дауыс берді</span>
+                </div>
+                <div class="flex items-center gap-4 text-xs sm:text-sm font-semibold">
+                    <span class="text-emerald-300">🟢 <span id="quickGreenPct">0%</span></span>
+                    <span class="text-amber-300">🟡 <span id="quickYellowPct">0%</span></span>
+                    <span class="text-rose-300">🔴 <span id="quickRedPct">0%</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. МҰҒАЛІМ БҰРЫШЫ ==================== -->
+        <section id="teacherSection" class="hidden space-y-6 transition-all duration-300">
+            <!-- Мұғалім панелінің басқару тақтасы -->
+            <div class="bg-kazakhBlue-900/85 backdrop-blur-md rounded-3xl p-6 gold-border flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-kazakhGold-400 text-xs font-bold uppercase tracking-wider mb-1">
+                        <span>🏛️</span> Мұғалімнің аналитикалық тақтасы
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Сынып рефлексиясының нәтижелері</h2>
+                    <p class="text-kazakhBlue-100 text-sm mt-1">Барлық деректер автоматты түрде браузер жадында (LocalStorage) сақталады.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="exportResults()" class="px-4 py-2.5 rounded-xl bg-kazakhBlue-700 hover:bg-kazakhBlue-600 border border-kazakhBlue-400/40 text-white text-sm font-semibold transition-all flex items-center gap-2">
+                        <span>📋</span> Нәтижені көшіру
+                    </button>
+                    <button onclick="openResetModal()" class="px-4 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 border border-rose-400/40 text-white text-sm font-semibold transition-all flex items-center gap-2 shadow-lg">
+                        <span>🔄</span> Санақты нөлдеу
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Counters + Визуалды диаграмма -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Сол жақ: Дөңгелек диаграмма (SVG Donut Chart) және жалпы пайыз -->
+                <div class="lg:col-span-5 bg-kazakhBlue-900/80 backdrop-blur-md rounded-3xl p-6 gold-border flex flex-col items-center justify-center text-center">
+                    <h3 class="text-lg font-bold text-kazakhGold-300 mb-4">Меңгеру деңгейінің диаграммасы</h3>
+                    
+                    <div class="relative w-52 h-52 flex items-center justify-center my-2">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                            <!-- Фондық шеңбер -->
+                            <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="14"/>
+                            <!-- Жасыл сегмент -->
+                            <circle id="donutGreen" cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="0 301.59" stroke-linecap="butt" class="transition-all duration-700"/>
+                            <!-- Сары сегмент -->
+                            <circle id="donutYellow" cx="60" cy="60" r="48" fill="none" stroke="#f59e0b" stroke-width="14" stroke-dasharray="0 301.59" stroke-dashoffset="0" class="transition-all duration-700"/>
+                            <!-- Қызыл сегмент -->
+                            <circle id="donutRed" cx="60" cy="60" r="48" fill="none" stroke="#f43f5e" stroke-width="14" stroke-dasharray="0 301.59" stroke-dashoffset="0" class="transition-all duration-700"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="teacherTotalCount" class="text-4xl font-extrabold text-white">0</span>
+                            <span class="text-xs uppercase tracking-wider text-kazakhBlue-200 font-semibold">Барлық дауыс</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-kazakhGold-400/20 text-xs">
+                        <div class="bg-emerald-950/70 p-2.5 rounded-xl border border-emerald-500/30">
+                            <div class="text-emerald-400 font-bold text-base" id="legendGreenPct">0%</div>
+                            <div class="text-emerald-100">Түсіндім</div>
+                        </div>
+                        <div class="bg-amber-950/70 p-2.5 rounded-xl border border-amber-500/30">
+                            <div class="text-amber-400 font-bold text-base" id="legendYellowPct">0%</div>
+                            <div class="text-amber-100">Сұрақ бар</div>
+                        </div>
+                        <div class="bg-rose-950/70 p-2.5 rounded-xl border border-rose-500/30">
+                            <div class="text-rose-400 font-bold text-base" id="legendRedPct">0%</div>
+                            <div class="text-rose-100">Түсінбедім</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Оң жақ: Көлденең прогресс-бар диаграммасы -->
+                <div class="lg:col-span-7 bg-kazakhBlue-900/80 backdrop-blur-md rounded-3xl p-6 gold-border flex flex-col justify-between space-y-5">
+                    <h3 class="text-lg font-bold text-kazakhGold-300">Санаттар бойынша нақты санақ</h3>
+
+                    <!-- Жасыл жолақ -->
+                    <div class="bg-kazakhBlue-950/70 p-4 rounded-2xl border border-emerald-500/30 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-white flex items-center gap-2">🟢 «Түсіндім» <span class="text-xs font-normal text-emerald-300">(Тақырыпты толық меңгердім)</span></span>
+                            <span class="font-extrabold text-emerald-400 text-lg"><span id="countGreen">0</span> оқушы (<span id="barPctGreen">0%</span>)</span>
+                        </div>
+                        <div class="w-full h-4 bg-kazakhBlue-900 rounded-full overflow-hidden p-0.5">
+                            <div id="barGreen" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Сары жолақ -->
+                    <div class="bg-kazakhBlue-950/70 p-4 rounded-2xl border border-amber-500/30 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-white flex items-center gap-2">🟡 «Сұрағым бар» <span class="text-xs font-normal text-amber-300">(Қосымша сұрақтарым бар)</span></span>
+                            <span class="font-extrabold text-amber-400 text-lg"><span id="countYellow">0</span> оқушы (<span id="barPctYellow">0%</span>)</span>
+                        </div>
+                        <div class="w-full h-4 bg-kazakhBlue-900 rounded-full overflow-hidden p-0.5">
+                            <div id="barYellow" class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Қызыл жолақ -->
+                    <div class="bg-kazakhBlue-950/70 p-4 rounded-2xl border border-rose-500/30 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-white flex items-center gap-2">🔴 «Түсінбедім» <span class="text-xs font-normal text-rose-300">(Қайта түсіндіруді қалаймын)</span></span>
+                            <span class="font-extrabold text-rose-400 text-lg"><span id="countRed">0</span> оқушы (<span id="barPctRed">0%</span>)</span>
+                        </div>
+                        <div class="w-full h-4 bg-kazakhBlue-900 rounded-full overflow-hidden p-0.5">
+                            <div id="barRed" class="h-full bg-gradient-to-r from-rose-500 to-rose-300 rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Оқушылардың сұрақтары мен пікірлері тізімі -->
+            <div class="bg-kazakhBlue-900/80 backdrop-blur-md rounded-3xl p-6 gold-border">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-kazakhGold-400/25">
+                    <div>
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <span>💬</span> Оқушылардың сұрақтары мен қиындық тудырған тақырыпшалары
+                        </h3>
+                        <p class="text-xs text-kazakhBlue-200 mt-0.5">«Сұрағым бар» және «Түсінбедім» санатын таңдаған оқушылардың жазбалары</p>
+                    </div>
+                    <span id="notesCountBadge" class="self-start sm:self-auto px-3 py-1 rounded-full bg-kazakhGold-400/20 border border-kazakhGold-400/40 text-kazakhGold-300 text-xs font-bold">
+                        0 жазба
+                    </span>
+                </div>
+
+                <div id="studentNotesList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Жазбалар JavaScript арқылы толтырылады -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== МОДАЛЬДЫ ТЕРЕЗЕ: СҰРАҚ / ТАҚЫРЫПША ЖАЗУ ==================== -->
+    <div id="feedbackModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-kazakhBlue-900 border-2 border-kazakhGold-400 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <span id="modalIcon" class="text-3xl">🟡</span>
+                    <div>
+                        <h3 id="modalTitle" class="text-xl font-extrabold text-white">«Сұрағым бар»</h3>
+                        <p id="modalSubtitle" class="text-xs text-kazakhGold-300">Ойыңды қысқаша жазып қалдыр</p>
+                    </div>
+                </div>
+                <button onclick="closeFeedbackModal()" class="w-9 h-9 rounded-xl bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-kazakhBlue-200 hover:text-white flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <form id="feedbackForm" onsubmit="submitDetailedVote(event)" class="space-y-4">
+                <div>
+                    <label for="studentName" class="block text-sm font-semibold text-kazakhBlue-100 mb-1.5">Аты-жөнің:</label>
+                    <input type="text" id="studentName" required placeholder="Мысалы: Әлихан Нұрланұлы"
+                        class="w-full px-4 py-3 rounded-xl bg-kazakhBlue-950 border border-kazakhBlue-500/50 focus:border-kazakhGold-400 focus:outline-none text-white placeholder-kazakhBlue-400 text-sm">
+                </div>
+
+                <div>
+                    <label for="studentTopic" class="block text-sm font-semibold text-kazakhBlue-100 mb-1.5" id="topicLabel">
+                        Сұрағың немесе түсінбей қалған тақырыпшаң:
+                    </label>
+                    <!-- Жылдам таңдау тегтері (Желтоқсан оқиғасы тақырыбына сай) -->
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <button type="button" onclick="appendQuickTag('16 желтоқсан пленум шешімі')" class="text-xs px-2.5 py-1 rounded-lg bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-kazakhGold-300 border border-kazakhGold-400/30 transition-colors">
+                            + 16 желтоқсан пленумы
+                        </button>
+                        <button type="button" onclick="appendQuickTag('1979 ж. Целиноградпен салыстыру')" class="text-xs px-2.5 py-1 rounded-lg bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-kazakhGold-300 border border-kazakhGold-400/30 transition-colors">
+                            + Целиноградпен салыстыру
+                        </button>
+                        <button type="button" onclick="appendQuickTag('1987 ж. айып пен 1991 ж. ақтау')" class="text-xs px-2.5 py-1 rounded-lg bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-kazakhGold-300 border border-kazakhGold-400/30 transition-colors">
+                            + 1987 ж. / 1991 ж. бағасы
+                        </button>
+                    </div>
+                    <textarea id="studentTopic" rows="3" required placeholder="Қай жерін нақтылап түсіндіру керек?"
+                        class="w-full px-4 py-3 rounded-xl bg-kazakhBlue-950 border border-kazakhBlue-500/50 focus:border-kazakhGold-400 focus:outline-none text-white placeholder-kazakhBlue-400 text-sm resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeFeedbackModal()" class="px-4 py-2.5 rounded-xl bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-kazakhBlue-100 text-sm font-semibold">
+                        Бас тарту
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-kazakhGold-400 hover:bg-kazakhGold-300 text-kazakhBlue-900 text-sm font-extrabold shadow-lg transition-all">
+                        Жіберу ✓
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬДЫ ТЕРЕЗЕ: САНАҚТЫ НӨЛДЕУ ==================== -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-kazakhBlue-900 border-2 border-rose-400 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-3xl flex items-center justify-center mx-auto mb-4">
+                ⚠️
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Санақты нөлдейсіз бе?</h3>
+            <p class="text-sm text-kazakhBlue-100 mb-6">
+                Барлық оқушылардың дауыстары мен жазған сұрақтары өшіріледі. Бұл әрекетті кері қайтару мүмкін емес.
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-kazakhBlue-800 hover:bg-kazakhBlue-700 text-white text-sm font-semibold">
+                    Жоқ, қалсын
+                </button>
+                <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow-lg">
+                    Иә, нөлдеу
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Хабарлама жолағы (Toast Notification) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-6 py-3.5 rounded-2xl bg-kazakhBlue-900 border-2 border-kazakhGold-400 text-white font-semibold text-sm shadow-2xl flex items-center gap-3">
+        <span id="toastIcon" class="text-xl">🎉</span>
+        <span id="toastText">Рақмет! Сіздің жауабыңыз қабылданды.</span>
+    </div>
+
+    <!-- Төменгі ою-өрнекті жолақ -->
+    <footer class="w-full py-3 px-4 bg-kazakhBlue-950/90 border-t border-kazakhGold-400/30 text-center text-xs text-kazakhBlue-200">
+        Қазақстан тарихы • «Қазақстандағы 1986 жылғы Желтоқсан оқиғалары» • Интерактивті рефлексия құралы
+    </footer>
+
+    <script>
+        // ==================== ДЕРЕКТЕРДІ САҚТАУ (LocalStorage) ====================
+        const STORAGE_KEY = 'zheltoqsan_1986_reflection_data_v1';
+
+        let state = {
+            understood: 0,
+            question: 0,
+            not_understood: 0,
+            notes: [] // { id, type, name, topic, time }
+        };
+
+        let activeModalType = 'question';
+
+        // Жүктелгенде LocalStorage-тан деректерді оқу
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = {
+                        understood: Number(parsed.understood) || 0,
+                        question: Number(parsed.question) || 0,
+                        not_understood: Number(parsed.not_understood) || 0,
+                        notes: Array.isArray(parsed.notes) ? parsed.notes : []
+                    };
+                }
+            } catch (e) {
+                console.error('Деректерді оқу қатесі:', e);
+            }
+            updateUI();
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.error('Деректерді сақтау қатесі:', e);
+            }
+        }
+
+        // ==================== ДЫБЫСТЫҚ ЭФФЕКТІЛЕР (Tone.js) ====================
+        async function playSound(type) {
+            try {
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                }
+                const synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "triangle" },
+                    envelope: { attack: 0.02, decay: 0.2, sustain: 0.1, release: 0.6 }
+                }).toDestination();
+
+                const now = Tone.now();
+                if (type === 'understood') {
+                    // Мерекелік мажорлық аккорд (Домбыра үніне ұқсас ашық әуен)
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.09);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.18);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.27);
+                } else if (type === 'question') {
+                    // Жұмсақ екі ноталы белгі
+                    synth.triggerAttackRelease("E4", "8n", now);
+                    synth.triggerAttackRelease("A4", "4n", now + 0.12);
+                } else {
+                    // Қолдау сигналы
+                    synth.triggerAttackRelease("G4", "8n", now);
+                    synth.triggerAttackRelease("E4", "4n", now + 0.12);
+                }
+            } catch (err) {
+                // Дыбыс блокталса, қосымша жұмысын жалғастыра береді
+            }
+        }
+
+        // ==================== КОНФЕТТИ АНИМАЦИЯСЫ ====================
+        function launchCelebration() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: ['#00AFCA', '#F4C430', '#10B981', '#FFFFFF']
+                });
+            }
+        }
+
+        // ==================== ДАУЫС БЕРУ ЛОГИКАСЫ ====================
+        function handleVote(type) {
+            if (type === 'understood') {
+                state.understood += 1;
+                saveData();
+                updateUI();
+                playSound('understood');
+                launchCelebration();
+                showToast('🎉', 'Тамаша! «Түсіндім» жауабыңыз сақталды.');
+            }
+        }
+
+        function openFeedbackModal(type) {
+            activeModalType = type;
+            const modal = document.getElementById('feedbackModal');
+            const icon = document.getElementById('modalIcon');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const label = document.getElementById('topicLabel');
+
+            if (type === 'question') {
+                icon.textContent = '🟡';
+                title.textContent = '«Сұрағым бар»';
+                subtitle.textContent = 'Қосымша білгің келетін сұрақты жаз';
+                label.textContent = 'Қосымша сұрағың:';
+            } else {
+                icon.textContent = '🔴';
+                title.textContent = '«Түсінбедім»';
+                subtitle.textContent = 'Қайта түсіндіруді қажет ететін бөлімді көрсет';
+                label.textContent = 'Түсінбей қалған тақырыпшаң:';
+            }
+
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentTopic').value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('studentName').focus(), 100);
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+        }
+
+        function appendQuickTag(tagText) {
+            const textarea = document.getElementById('studentTopic');
+            const current = textarea.value.trim();
+            textarea.value = current ? `${current}; ${tagText}` : tagText;
+            textarea.focus();
+        }
+
+        function submitDetailedVote(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('studentName').value.trim();
+            const topicInput = document.getElementById('studentTopic').value.trim();
+
+            if (!nameInput || !topicInput) return;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('kk-KZ', { hour: '2-digit', minute: '2-digit' });
+
+            if (activeModalType === 'question') {
+                state.question += 1;
+            } else {
+                state.not_understood += 1;
+            }
+
+            state.notes.unshift({
+                id: Date.now(),
+                type: activeModalType,
+                name: nameInput,
+                topic: topicInput,
+                time: timeStr
+            });
+
+            saveData();
+            updateUI();
+            closeFeedbackModal();
+            playSound(activeModalType);
+
+            if (activeModalType === 'question') {
+                showToast('🟡', 'Сұрағыңыз мұғалім тақтасына жіберілді!');
+            } else {
+                showToast('🔴', 'Пікіріңіз қабылданды! Мұғалім міндетті түрде түсіндіреді.');
+            }
+        }
+
+        // ==================== РЕЖИМДЕР МЕН ИНТЕРФЕЙСТІ ЖАҢАРТУ ====================
+        function switchMode(mode) {
+            const studentSec = document.getElementById('studentSection');
+            const teacherSec = document.getElementById('teacherSection');
+            const btnStudent = document.getElementById('btnStudentMode');
+            const btnTeacher = document.getElementById('btnTeacherMode');
+
+            if (mode === 'student') {
+                studentSec.classList.remove('hidden');
+                teacherSec.classList.add('hidden');
+                btnStudent.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-kazakhGold-400 text-kazakhBlue-900 shadow-md';
+                btnTeacher.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-kazakhBlue-100 hover:text-white hover:bg-kazakhBlue-800';
+            } else {
+                studentSec.classList.add('hidden');
+                teacherSec.classList.remove('hidden');
+                btnTeacher.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-kazakhGold-400 text-kazakhBlue-900 shadow-md';
+                btnStudent.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 text-kazakhBlue-100 hover:text-white hover:bg-kazakhBlue-800';
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            const total = state.understood + state.question + state.not_understood;
+            const greenPct = total > 0 ? Math.round((state.understood / total) * 100) : 0;
+            const yellowPct = total > 0 ? Math.round((state.question / total) * 100) : 0;
+            const redPct = total > 0 ? Math.max(0, 100 - greenPct - yellowPct) : 0;
+
+            // Жалпы есептегіштер
+            document.getElementById('totalBadge').textContent = total;
+            document.getElementById('quickTotalText').textContent = total;
+            document.getElementById('teacherTotalCount').textContent = total;
+
+            // Оқушы режиміндегі жылдам пайыздар
+            document.getElementById('quickGreenPct').textContent = `${greenPct}%`;
+            document.getElementById('quickYellowPct').textContent = `${yellowPct}%`;
+            document.getElementById('quickRedPct').textContent = `${redPct}%`;
+
+            // Мұғалім бұрышындағы сандар мен жолақтар
+            document.getElementById('countGreen').textContent = state.understood;
+            document.getElementById('countYellow').textContent = state.question;
+            document.getElementById('countRed').textContent = state.not_understood;
+
+            document.getElementById('barPctGreen').textContent = `${greenPct}%`;
+            document.getElementById('barPctYellow').textContent = `${yellowPct}%`;
+            document.getElementById('barPctRed').textContent = `${redPct}%`;
+
+            document.getElementById('legendGreenPct').textContent = `${greenPct}%`;
+            document.getElementById('legendYellowPct').textContent = `${yellowPct}%`;
+            document.getElementById('legendRedPct').textContent = `${redPct}%`;
+
+            document.getElementById('barGreen').style.width = `${greenPct}%`;
+            document.getElementById('barYellow').style.width = `${yellowPct}%`;
+            document.getElementById('barRed').style.width = `${redPct}%`;
+
+            // SVG Donut Chart жаңарту (Шеңбер ұзындығы: 2 * PI * 48 ≈ 301.59)
+            const circumference = 301.59;
+            const greenLen = total > 0 ? (state.understood / total) * circumference : 0;
+            const yellowLen = total > 0 ? (state.question / total) * circumference : 0;
+            const redLen = total > 0 ? (state.not_understood / total) * circumference : 0;
+
+            const donutGreen = document.getElementById('donutGreen');
+            const donutYellow = document.getElementById('donutYellow');
+            const donutRed = document.getElementById('donutRed');
+
+            donutGreen.setAttribute('stroke-dasharray', `${greenLen} ${circumference}`);
+            donutGreen.setAttribute('stroke-dashoffset', '0');
+
+            donutYellow.setAttribute('stroke-dasharray', `${yellowLen} ${circumference}`);
+            donutYellow.setAttribute('stroke-dashoffset', `${-greenLen}`);
+
+            donutRed.setAttribute('stroke-dasharray', `${redLen} ${circumference}`);
+            donutRed.setAttribute('stroke-dashoffset', `${-(greenLen + yellowLen)}`);
+
+            // Оқушы жазбалары тізімін көрсету
+            renderNotes();
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderNotes() {
+            const listEl = document.getElementById('studentNotesList');
+            const badgeEl = document.getElementById('notesCountBadge');
+            badgeEl.textContent = `${state.notes.length} жазба`;
+
+            if (state.notes.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full py-10 text-center bg-kazakhBlue-950/50 rounded-2xl border border-dashed border-kazakhBlue-500/40">
+                        <div class="text-3xl mb-2">📭</div>
+                        <p class="text-kazakhBlue-200 text-sm">Әзірге оқушылардан сұрақтар немесе қосымша жазбалар түскен жоқ.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = state.notes.map(note => {
+                const isQuestion = note.type === 'question';
+                const borderClass = isQuestion ? 'border-amber-400/50 bg-amber-950/35' : 'border-rose-400/50 bg-rose-950/35';
+                const badgeClass = isQuestion ? 'bg-amber-500/20 text-amber-300 border-amber-400/40' : 'bg-rose-500/20 text-rose-300 border-rose-400/40';
+                const statusLabel = isQuestion ? '🟡 Сұрағым бар' : '🔴 Түсінбедім';
+
+                return `
+                    <div class="p-4 rounded-2xl border ${borderClass} flex flex-col justify-between gap-3 transition-all hover:border-kazakhGold-400/70">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="font-bold text-white text-base flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full ${isQuestion ? 'bg-amber-400' : 'bg-rose-400'}"></span>
+                                    ${escapeHTML(note.name)}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${badgeClass}">
+                                    ${statusLabel}
+                                </span>
+                            </div>
+                            <p class="text-sm text-kazakhBlue-50 leading-relaxed bg-kazakhBlue-950/60 p-3 rounded-xl border border-white/5">
+                                «${escapeHTML(note.topic)}»
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-kazakhBlue-300">
+                            <span>Уақыты: ${escapeHTML(note.time)}</span>
+                            <button onclick="deleteSingleNote(${note.id})" class="text-kazakhBlue-300 hover:text-rose-300 underline">
+                                Өшіру
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteSingleNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveData();
+            updateUI();
+            showToast('🗑️', 'Жазба өшірілді.');
+        }
+
+        // ==================== НӨЛДЕУ ЖӘНЕ ЭКСПОРТ ====================
+        function openResetModal() {
+            document.getElementById('resetModal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('resetModal').classList.add('hidden');
+        }
+
+        function confirmReset() {
+            state = { understood: 0, question: 0, not_understood: 0, notes: [] };
+            saveData();
+            updateUI();
+            closeResetModal();
+            showToast('🔄', 'Барлық санақ нөлденді.');
+        }
+
+        function exportResults() {
+            const total = state.understood + state.question + state.not_understood;
+            const greenPct = total > 0 ? Math.round((state.understood / total) * 100) : 0;
+            const yellowPct = total > 0 ? Math.round((state.question / total) * 100) : 0;
+            const redPct = total > 0 ? Math.max(0, 100 - greenPct - yellowPct) : 0;
+
+            let summary = `ҚАЗАҚСТАН ТАРИХЫ — РЕФЛЕКСИЯ НӘТИЖЕСІ\n`;
+            summary += `Тақырып: «Қазақстандағы 1986 жылғы Желтоқсан оқиғалары»\n`;
+            summary += `Барлық қатысқан оқушы: ${total}\n`;
+            summary += `🟢 Түсіндім: ${state.understood} (${greenPct}%)\n`;
+            summary += `🟡 Сұрағым бар: ${state.question} (${yellowPct}%)\n`;
+            summary += `🔴 Түсінбедім: ${state.not_understood} (${redPct}%)\n`;
+
+            if (state.notes.length > 0) {
+                summary += `\nОқушылардың жазбалары:\n`;
+                state.notes.forEach((n, idx) => {
+                    const tag = n.type === 'question' ? 'Сұрақ' : 'Түсінбедім';
+                    summary += `${idx + 1}. ${n.name} [${tag}]: ${n.topic}\n`;
+                });
+            }
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = summary;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            showToast('📋', 'Нәтижелер алмасу буферіне көшірілді!');
+        }
+
+        let toastTimer = null;
+        function showToast(icon, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Қосымшаны іске қосу
+        window.onload = function() {
+            loadData();
+        };
+    </script>
+</body>
+</html>
